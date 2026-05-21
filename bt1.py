@@ -18,17 +18,17 @@
 
 #  sửa
 
+
 branch_count = int(input("Nhập số lượng chi nhánh: "))
 month_count = 3
-data = [[0] * month_count for i in range(branch_count)]
+money = ""
 
-for branch in range(1, branch_count + 1):
-    for month in range(1, month_count + 1):
+# Vòng lặp nhập dữ liệu theo tháng trước, chi nhánh sau
+for month in range(1, month_count + 1):
+    for branch in range(1, branch_count + 1):
         revenue = int(input(f"Nhập doanh thu Chi nhánh {branch}, tháng {month}: "))
-        data[branch - 1][month - 1] = revenue 
+        # Tích lũy vào chuỗi money
+        money += f"Chi nhánh {branch}, tháng {month}: {revenue} triệu đồng\n"
 
-for branch in range(1, branch_count + 1):
-    for month in range(1, month_count + 1):
-        revenue = data[branch - 1][month - 1]
-        print(f"Chi nhánh {branch}, tháng {month}: {revenue} triệu đồng")
-
+# In ra kết quả đã lưu
+print("\n" + money)
